@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+project:
+  name: "OEIS A261680. Every natural number is a sum of four binary palindromes"
+  author: "Markus Pattung"
+  authors: ["Markus Pattung"]
+  responsible_maintainers: ["Markus Pattung"]
+  license: "MIT"
+  description: >-
+    For every natural n, the OEIS count a(n) of ordered quadruples of binary palindromes whose sum is n is positive. Zero is allowed as a summand.
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A63", "11P70"]
+sources:
+  - title: "Sums of Palindromes: an Approach via Nested-Word Automata"
+    authors: ["Aayush Rajasekaran", "Jeffrey Shallit", "Tim Smith"]
+    id: "https://arxiv.org/abs/1706.10206"
+    location: "Theorem 1"
+    type: "article"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/OEIS/261680.lean"
+    relationship: "builds-on"
+    note: "The target has the exact upstream type."
+status:
+  scope: >-
+    For every natural n, the OEIS count a(n) of ordered quadruples of binary palindromes whose sum is n is positive. Zero is allowed as a summand.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "OeisA261680.conjecture"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      framework: "Human-directed AI-assisted Lean formalization"
+      tool_setup: "Lean and Mathlib v4.35.0 with Lake Comparator, con-ron and nanoda."
+      prompting_notes: >-
+        The proof builds binary palindromes by adding matching digits at both ends of a shorter word. The inner word may have leading zeroes. A leading one on each nonzero final summand gives its genuine binary expansion. An interval induction and explicit base cases give the required sums for odd inputs. For a positive even input, add one to a representation of its predecessor. Finally, the witnesses give a positive term in each of the three nested sums.
+fidelity:
+  divergences: "The target has the exact upstream type."
+review:
+  status: "self-assessed"
+  notes: "The verification script compares fully explicit types and definition bodies and checks the axiom allowlist."
+alignment:
+  namespace: "OeisA261680"
+  definitions: ["OeisA261680.isBinaryPalindrome", "OeisA261680.a"]
+  statements: ["OeisA261680.conjecture"]
+acknowledgements: "Built on Lean, Mathlib and Formal Conjectures. See NOTICE for attribution."

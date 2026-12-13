@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/OEIS/261680.lean",
+  "definitions": [
+    "OeisA261680.isBinaryPalindrome",
+    "OeisA261680.a"
+  ],
+  "file_sha256": "74a18b2d724b9fc5990fa3b62d817a56d54b39d196eecbfc9543725b8fd81d26",
+  "original_theorem": "theorem conjecture (n : ℕ) : 0 < a n",
+  "target_relation": "exact",
+  "targets": [
+    "theorem conjecture (n : ℕ) : 0 < a n"
+  ]
+}

@@ -1,0 +1,13 @@
+OEIS A261680. Every natural number is a sum of four binary palindromes
+Copyright 2026 Markus Pattung
+
+Original proofs and verification scripts are released under the MIT license.
+The definitions and any reproduced theorem statements in Definitions.lean,
+Challenge.lean, Solution.lean and audit/ are adapted from the following file.
+
+https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/OEIS/261680.lean
+
+Copyright 2026 The Formal Conjectures Authors.
+Licensed under the Apache License, Version 2.0 (see LICENSE-APACHE).
+The standalone project omits upstream attributes, tests and unrelated claims.
+It imports Mathlib directly and supplies its own proofs.
